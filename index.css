@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply font-body text-ink-900 dark:text-ink-100;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/55 dark:bg-ink-900/50 backdrop-blur-md border border-white/60 dark:border-white/10 shadow-[0_8px_32px_rgba(80,60,140,0.12)];
+  }
+  .glass-pill {
+    @apply bg-white/60 dark:bg-ink-900/55 backdrop-blur-md border border-white/60 dark:border-white/10;
+  }
+}
+
+/* Ambient aurora mesh background */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(135deg, #eef0ff 0%, #fdf3ec 55%, #eafaf3 100%);
+  transition: background 0.6s ease;
+}
+.dark .aurora-bg {
+  background: linear-gradient(140deg, #0b0d1f 0%, #171331 45%, #0a1a24 100%);
+}
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.dark .aurora-blob {
+  opacity: 0.4;
+}
+.blob-violet { background: radial-gradient(circle, #a89bf8 0%, transparent 70%); }
+.blob-cyan   { background: radial-gradient(circle, #67e8f9 0%, transparent 70%); }
+.blob-mint   { background: radial-gradient(circle, #86efac 0%, transparent 70%); }
+.blob-peach  { background: radial-gradient(circle, #fdba74 0%, transparent 70%); }
+.blob-rose   { background: radial-gradient(circle, #f9a8d4 0%, transparent 70%); }
+.dark .blob-violet { background: radial-gradient(circle, #7c6cf6 0%, transparent 70%); }
+.dark .blob-cyan   { background: radial-gradient(circle, #22d3ee 0%, transparent 70%); }
+.dark .blob-mint   { background: radial-gradient(circle, #34d399 0%, transparent 70%); }
+.dark .blob-peach  { background: radial-gradient(circle, #f472b6 0%, transparent 70%); }
+.dark .blob-rose   { background: radial-gradient(circle, #a78bfa 0%, transparent 70%); }
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-violet-500 via-fuchsia-500 to-amber-500;
+}
+.dark .text-gradient {
+  @apply from-cyan-300 via-violet-400 to-fuchsia-400;
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(124,108,246,0.35); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(124,108,246,0.55); }
